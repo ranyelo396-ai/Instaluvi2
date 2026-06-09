@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Promociones INSTALUVI — Ofertas en ventanas y puertas PVC">
+  <title>Promociones — INSTALUVI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <section class="page-hero">
+    <span class="section-label">Promociones</span>
+    <h1 class="section-title">Ofertas especiales</h1>
+    <p style="color:var(--muted-foreground);font-size:14px;margin-top:0.75rem">Aprovechá nuestras promociones vigentes en ventanas y puertas de PVC.</p>
+  </section>
+  <section class="section section--white" style="padding-top:0">
+    <div class="instaluvi-container">
+      <div id="promotions-grid" class="promotions-grid"></div>
+    </div>
+  </section>
+  <div id="site-footer"></div>
+  <div id="mobile-nav"></div>
+  <div id="whatsapp-float"></div>
+  <script type="module">
+    import { initLayout } from './assets/js/layout.js';
+    import { initAnimations } from './assets/js/app.js';
+    import { renderPromotionsGrid } from './assets/js/promotions.js';
+    import { trackPageView } from './firebase/analytics.js';
+    await initLayout({ activeNav: 'promociones', transparentHeader: false });
+    initAnimations();
+    await renderPromotionsGrid('promotions-grid');
+    trackPageView('Promociones');
+  </script>
+</body>
+</html>

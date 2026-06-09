@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de ventanas y puertas PVC — INSTALUVI El Salvador">
+  <title>Productos — INSTALUVI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <section class="page-hero">
+    <span class="section-label">Productos</span>
+    <h1 class="section-title">Soluciones diseñadas para cada espacio</h1>
+    <p style="color:var(--muted-foreground);font-size:14px;margin-top:0.75rem;max-width:32rem;margin-left:auto;margin-right:auto">Ventanas y puertas de PVC con la más alta calidad, diseño y durabilidad.</p>
+  </section>
+  <section class="section section--white" style="padding-top:0">
+    <div class="instaluvi-container">
+      <div id="products-grid" class="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible"></div>
+    </div>
+  </section>
+  <div id="site-footer"></div>
+  <div id="mobile-nav"></div>
+  <div id="whatsapp-float"></div>
+  <script type="module">
+    import { initLayout } from './assets/js/layout.js';
+    import { initAnimations } from './assets/js/app.js';
+    import { renderProductsGrid } from './assets/js/products.js';
+    import { trackPageView } from './firebase/analytics.js';
+    await initLayout({ activeNav: 'productos', transparentHeader: false });
+    initAnimations();
+    await renderProductsGrid('products-grid');
+    trackPageView('Productos');
+  </script>
+</body>
+</html>

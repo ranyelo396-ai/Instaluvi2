@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajustes — INSTALUVI Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-wrap"></div>
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <button class="admin-menu-btn" id="admin-menu-btn">☰</button>
+        <span style="font-weight:700;font-size:0.875rem;color:var(--primary)">INSTALUVI Admin</span>
+        <div style="width:2rem"></div>
+      </div>
+      <main class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1>Ajustes</h1>
+            <p>Configuración general del sitio web</p>
+          </div>
+        </div>
+        <form id="settings-form" class="admin-card" style="max-width:40rem;padding:1.5rem">
+          <div class="form-group">
+            <label>WhatsApp (sin +)</label>
+            <input class="form-input" type="text" name="whatsapp" placeholder="50360707582">
+          </div>
+          <div class="form-group">
+            <label>Facebook URL</label>
+            <input class="form-input" type="url" name="facebook">
+          </div>
+          <div class="form-group">
+            <label>Instagram URL</label>
+            <input class="form-input" type="url" name="instagram">
+          </div>
+          <div class="form-group">
+            <label>Título del Hero</label>
+            <input class="form-input" type="text" name="heroTitle">
+          </div>
+          <div class="form-group">
+            <label>Subtítulo del Hero</label>
+            <textarea class="form-textarea" name="heroSubtitle"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Imagen del Hero</label>
+            <div class="image-upload" id="hero-image-upload" data-image-upload>
+              <input type="file" accept="image/*">
+              <div class="upload-preview"><p>Haz clic para subir imagen</p></div>
+            </div>
+            <input type="hidden" name="heroImageUrl">
+          </div>
+          <div class="form-group">
+            <label>Logo</label>
+            <div class="image-upload" id="logo-upload" data-image-upload>
+              <input type="file" accept="image/*">
+              <div class="upload-preview"><p>Haz clic para subir logo</p></div>
+            </div>
+            <input type="hidden" name="logoUrl">
+          </div>
+          <button type="submit" class="admin-btn-primary">Guardar configuración</button>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { initAdminLayout } from '../assets/js/admin-ui.js';
+    import { initSettingsAdmin } from '../assets/js/settings.js';
+    await initAdminLayout('settings.html');
+    await initSettingsAdmin();
+  </script>
+</body>
+</html>

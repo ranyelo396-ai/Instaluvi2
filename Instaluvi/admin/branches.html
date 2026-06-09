@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sucursales — INSTALUVI Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-wrap"></div>
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <button class="admin-menu-btn" id="admin-menu-btn">☰</button>
+        <span style="font-weight:700;font-size:0.875rem;color:var(--primary)">INSTALUVI Admin</span>
+        <div style="width:2rem"></div>
+      </div>
+      <main class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1>Sucursales</h1>
+            <p>Administrá las ubicaciones de INSTALUVI</p>
+          </div>
+          <button class="admin-btn-primary" id="btn-add-branch">+ Nueva sucursal</button>
+        </div>
+        <div id="admin-branches-grid" class="admin-grid"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { initAdminLayout } from '../assets/js/admin-ui.js';
+    import { initBranchesAdmin } from '../assets/js/branches.js';
+    await initAdminLayout('branches.html');
+    await initBranchesAdmin();
+  </script>
+</body>
+</html>
